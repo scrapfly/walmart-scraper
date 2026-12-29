@@ -9,7 +9,7 @@
 
 Use `scrape_search` to find items by name. When you already have a list of item URLs, send it directly to `scrape_products`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-walmartcom) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/walmart-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-walmartcom) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/walmart-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,91 @@ poetry run python run.py scrape_search '{"query": "QUERY", "max_pages": 1}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_search`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": ["string", "null"]},
+      "usItemId": {"type": ["string", "null"]},
+      "name": {"type": ["string", "null"]},
+      "type": {"type": ["string", "null"]},
+      "imageInfo": {
+        "type": "object",
+        "properties": {
+          "id": {"type": ["string", "null"]},
+          "name": {"type": ["string", "null"]},
+          "thumbnailUrl": {"type": ["string", "null"]},
+          "size": {"type": ["string", "null"]}
+        }
+      },
+      "canonicalUrl": {"type": ["string", "null"]},
+      "classType": {"type": ["string", "null"]},
+      "averageRating": {"type": ["number", "null"]},
+      "numberOfReviews": {"type": ["integer", "null"]},
+      "salesUnitType": {"type": ["string", "null"]},
+      "sellerId": {"type": ["string", "null"]},
+      "sellerName": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_products</code> · product, reviews</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "product": {
+        "type": "object",
+        "properties": {
+          "availabilityStatus": {"type": "string"},
+          "averageRating": {"type": "number"},
+          "brand": {"type": "string"},
+          "shortDescription": {"type": "string"},
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "orderLimit": {"type": "integer"},
+          "type": {"type": "string"}
+        }
+      },
+      "reviews": {
+        "type": "object",
+        "properties": {
+          "averageOverallRating": {"type": "number"},
+          "customerReviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reviewId": {"type": "string"},
+                "rating": {"type": "number"},
+                "reviewSubmissionTime": {"type": "string"},
+                "reviewText": {"type": "string"},
+                "reviewTitle": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
